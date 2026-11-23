@@ -3,10 +3,19 @@
 REST API for managing interns, assigning tasks and reviewing their work.
 Built with Node.js, Express 5, MongoDB (Mongoose) and JWT auth.
 
+## Live demo
+
+- API: https://intern-management-system-backend-7uvd.onrender.com
+- Frontend repo: https://github.com/Anshuman56/Intern-Management-System-Frontend
+
+The API runs on Render's free tier, so the first request after a while can take up to a minute while the server wakes up.
+
+**Demo intern account:** `demo.intern@ims.com` / `Intern@123`
+
 ## Setup
 
 1. `npm install`
-2. Create a `.env` file:
+2. Copy `.env.example` to `.env` and fill in the values:
    ```
    MONGO_URL=<your MongoDB connection string>
    PORT=3000
@@ -16,8 +25,14 @@ Built with Node.js, Express 5, MongoDB (Mongoose) and JWT auth.
    ADMIN_EMAIL=admin@ims.com
    ADMIN_PASSWORD=<admin password>
    ```
-3. `npm run seed` - creates the admin account (safe to run more than once)
-4. `npm run dev` - starts the server and restarts it on file changes
+3. `npm run seed` - creates the admin account and the demo intern (`demo.intern@ims.com` / `Intern@123`).
+   Safe to run more than once: existing accounts are left alone
+4. `npm run dev` - starts the server and restarts it on file changes (`npm start` for production)
+
+## Deploying (Render)
+
+Create a Web Service from this repo with build command `npm install` and start command `npm start`,
+add the variables from `.env.example` under Environment, then run `npm run seed` once against the same database.
 
 ## API reference
 
@@ -102,4 +117,6 @@ To block an intern without losing their history, send `PUT /api/interns/:id` wit
 - **One stats route for both roles.** `GET /api/dashboard/stats` returns system-wide numbers for the admin
   and only the logged-in intern's own numbers for an intern, so the frontend calls the same URL for both dashboards.
   A task counts as overdue when its deadline has passed and it is not "Completed".
+- **The demo intern comes from the seed script** with a fixed password so reviewers can try the intern side
+  without the admin creating an account first.
 - **Passwords** are hashed with bcrypt in a pre-save hook and are never returned by the API (`select: false`).

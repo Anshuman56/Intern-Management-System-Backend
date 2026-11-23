@@ -3,28 +3,40 @@ const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 const User = require("./models/User");
 
-const seedAdmin = async () => {
+// Creates a user only if no account with that email exists yet, so the script is safe to run again
+const createIfMissing = async ({ email, role, ...rest }) => {
+  email = email.toLowerCase();
+  if (await User.exists({ email })) {
+    console.log(`${role} already exists: ${email}`);
+    return;
+  }
+  await User.create({ email, role, ...rest });
+  console.log(`${role} created: ${email}`);
+};
+
+const seed = async () => {
   await connectDB();
 
-  const email = (process.env.ADMIN_EMAIL || "admin@ims.com").toLowerCase();
-  const existing = await User.findOne({ email });
+  await createIfMissing({
+    name: process.env.ADMIN_NAME || "Admin",
+    email: process.env.ADMIN_EMAIL || "admin@ims.com",
+    password: process.env.ADMIN_PASSWORD || "Admin@123",
+    role: "admin",
+  });
 
-  if (existing) {
-    console.log(`Admin already exists: ${email}`);
-  } else {
-    await User.create({
-      name: process.env.ADMIN_NAME || "Admin",
-      email,
-      password: process.env.ADMIN_PASSWORD || "Admin@123",
-      role: "admin",
-    });
-    console.log(`Admin created: ${email}`);
-  }
+  // Demo intern with a known password, so the intern side can be tried right away
+  await createIfMissing({
+    name: "Demo Intern",
+    email: "demo.intern@ims.com",
+    password: "Intern@123",
+    role: "intern",
+    department: "Engineering",
+  });
 
   await mongoose.disconnect();
 };
 
-seedAdmin().catch(async (error) => {
+seed().catch(async (error) => {
   console.error(`Seeding failed: ${error.message}`);
   await mongoose.disconnect();
   process.exit(1);
