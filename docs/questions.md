@@ -15,17 +15,29 @@
 8. I don't understand the controller/submissionController.js
 9. I don't understand the controllers/dashboardController.js
 
-Walk through an admin login, step by step, from the form to the token.
-What does protect do, and where does req.user come from? Why must adminOnly run after it?
-Why is the password select: false, and why does login use .select("+password")?
-What does the pre-save hook do, and why check isModified("password")? Why does updateIntern use save()?
-What attack does pickFields stop?
-Why is the search text escaped before new RegExp?
-Why are there no try/catch blocks, and where do errors go? What does error code 11000 mean?
-Why is a deactivated intern blocked even with a valid token?
-Why must /my come before /:id in taskRoutes.js?
-How does updateTask stop an intern from editing someone else's task, or from marking it Completed?
-What does populate do? Point to one place it's used.
-In the dashboard, what do Promise.all and $group do?
+10. Walk through an admin login, step by step, from the form to the token.
+
+- admin will enter there password and email then enter login. if it match it will let you in and give you a token. and when you add or delete any thing that token will pass and prof you are admin.
+
+11. What does protect do, and where does req.user come from? Why must adminOnly run after it?
+
+- it come from the auth where it check the user is has a token or not and if there is token then it verify if it is valid and return the user and then check the user is active or not if it is active return the next. if not give 401 error not logged in.
+
+12. Why is the password select: false, and why does login use .select("+password")?
+
+- I don't know.
+
+13. What does the pre-save hook do, and why check isModified("password")? Why does updateIntern use save()?
+14. What attack does pickFields stop?
+15. Why is the search text escaped before new RegExp?
+16. Why are there no try/catch blocks, and where do errors go? What does error code 11000 mean?
+17. Why is a deactivated intern blocked even with a valid token?
+
+- if there the deactivated intern and there isActive is false then they can log in but it show them 403 you are logged in but access any thing any longer. There user information and submission and task present but they are removed form the list.
+
+18. Why must /my come before /:id in taskRoutes.js?
+19. How does updateTask stop an intern from editing someone else's task, or from marking it Completed?
+20. What does populate do? Point to one place it's used.
+21. In the dashboard, what do Promise.all and $group do?
 
 I don't know to many of the question.
