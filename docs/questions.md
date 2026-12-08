@@ -36,8 +36,17 @@
 - if there the deactivated intern and there isActive is false then they can log in but it show them 403 you are logged in but access any thing any longer. There user information and submission and task present but they are removed form the list.
 
 18. Why must /my come before /:id in taskRoutes.js?
+
+- It will check the with the intern assigned or is this the admin login or intern.
+
 19. How does updateTask stop an intern from editing someone else's task, or from marking it Completed?
+
+- it will take the user.role then check the role is intern or not if it is intern then it can only update the status and any other key values filtered our from the data
+
 20. What does populate do? Point to one place it's used.
+
+- Populate the task with adding extra value like the intern name and there email with the task.
+
 21. In the dashboard, what do Promise.all and $group do?
 
 I don't know to many of the question.
