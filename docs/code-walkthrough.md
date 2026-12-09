@@ -80,3 +80,35 @@
 - check: if the task not present return 404 not found.
 - Database: if he task id present it delete many task with that id from Submission table.
 - Replay: then return the message task deleted
+
+## submissionController table
+
+### createSubmission
+
+- Read: Intern can only submit there work. Read the req.body data and make a object by sending those data through pickFields.
+- check: check if the user is intern or not. check for the task field and docLink and gitLink are present or not. if not give a 400 bad input. also check for valid url or not for docLink and gitLink. if everything is okay then try to find out the task in database if that not present then give a 404. if task is present and there intern id don't match then give 403. and check for the status if it is Completed then you can not update that.
+- Database: if there is no error then the data submitted to the submission table with the intern id.
+- Replay: Return the submission data with populate data of the user.
+
+### getSubmissions
+
+- Read: Read the data from the query if present. Then set a variable filter.
+- check: check for the value like task, intern and reviewed if they are present then add them to the filter object. But I don't understand '$nin', '$in' in the search section.
+- Database: And it take the object filter and give it to the find method to find the submissions and sort them to new to old ones. and populate with the intern data like intern name, email etc. and task data like title, status, deadline.
+- Replay: Return the submissions json.
+
+### updateTask
+
+- Read:Admin only. use distribute to describe the two value adminFeedback and taskStatus.
+- check: check adminFeedback is sting after trim if not give 400. if taskStatus is undefined then give 400. then check submission id present or not.
+- Database: if every thing is okay add the adminFeedback to the submission then save(). if taskStatus present then update that value
+- Replay: then return the json with populated fields.
+
+## dashboardController table
+
+### getStats
+
+- Read: if the user is admin or intern
+- database: fetch data accordingly
+- replay: with the data
+  I don't fully understand this file.

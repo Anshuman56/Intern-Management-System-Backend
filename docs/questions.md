@@ -49,4 +49,4 @@
 
 21. In the dashboard, what do Promise.all and $group do?
 
-I don't know to many of the question.
+- I really don't understand the dashboardController.js
