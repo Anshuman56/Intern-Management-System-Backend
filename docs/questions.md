@@ -30,6 +30,9 @@
 13. What does the pre-save hook do, and why check isModified("password")? Why does updateIntern use save()?
 14. What attack does pickFields stop?
 15. Why is the search text escaped before new RegExp?
+
+- I don't know.
+
 16. Why are there no try/catch blocks, and where do errors go? What does error code 11000 mean?
 17. Why is a deactivated intern blocked even with a valid token?
 
@@ -41,7 +44,7 @@
 
 19. How does updateTask stop an intern from editing someone else's task, or from marking it Completed?
 
-- it will take the user.role then check the role is intern or not if it is intern then it can only update the status and any other key values filtered our from the data
+- it will take the user.role then check the role is intern or not if it is intern then it can only update the status and any other key values filtered our from the data.it can only update the task who assign to that intern.
 
 20. What does populate do? Point to one place it's used.
 
